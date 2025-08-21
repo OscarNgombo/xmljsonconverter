@@ -1,0 +1,71 @@
+# General C++ Build Artifacts
+*.o
+*.a
+*.lo
+*.la
+*.so
+*.dll
+*.dylib
+*.exe
+*.obj
+*.lib
+*.pdb
+*.exp
+
+# CMake Build Directory
+# This ignores the entire build directory which is standard practice.
+# The user can generate their own from CMakeLists.txt.
+build/
+bin/
+lib/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+
+# Visual Studio / IDE files
+.vscode/
+.vs/
+.idea/
+*.sln
+*.vcxproj*
+*.suo
+*.user
+*.ncb
+*.aps
+*.tlog
+ipch/
+Debug/
+Release/
+x64/
+x86/
+
+# Common C/C++ IDE files
+*.pro.user
+*.kdev4
+*.depend
+*.layout
+
+# OS generated files
+.DS_Store
+.lock-wscript
+.gitkeep
+
+# Libraries
+# These libraries are typically included via git submodules or package managers
+# and should not be committed directly. This is a common practice to keep the
+# repository size small and to manage dependencies externally.
+pugixml/
+poco/
+json/
+nlohmann/
+
+# Common temporary files
+*~
+*.swp
+*.bak
+*.tmp
+*.log
+*.swo
+*.swn
+*.swo
