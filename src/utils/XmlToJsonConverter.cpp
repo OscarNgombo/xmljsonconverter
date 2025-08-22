@@ -49,7 +49,7 @@ Poco::JSON::Object::Ptr XmlToJsonConverter::convert(const std::string &xmlBody)
         throw std::runtime_error("Missing root <student> element in XML.");
     }
 
-    Poco::JSON::Object::Ptr root = new Poco::JSON::Object;
+    Poco::JSON::Object::Ptr studentObj = new Poco::JSON::Object;
 
     auto getXPathValue = [&](const char *xpath) -> std::string
     {
@@ -116,10 +116,16 @@ Poco::JSON::Object::Ptr XmlToJsonConverter::convert(const std::string &xmlBody)
         coursesArr->add(courseObj);
     }
 
-    root->set("address", addressObj);
-    root->set("identity", identityObj);
-    root->set("academics", academicsObj);
-    root->set("courses", coursesArr);
+    studentObj->set("address", addressObj);
+    studentObj->set("identity", identityObj);
+    studentObj->set("academics", academicsObj);
+    studentObj->set("courses", coursesArr);
+
+    Poco::JSON::Array::Ptr studentsArr = new Poco::JSON::Array;
+    studentsArr->add(studentObj);
+
+    Poco::JSON::Object::Ptr root = new Poco::JSON::Object;
+    root->set("students", studentsArr);
 
     return root;
 }

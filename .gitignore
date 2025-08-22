@@ -59,6 +59,7 @@ pugixml/
 poco/
 json/
 nlohmann/
+win-deps/
 
 # Common temporary files
 *~
